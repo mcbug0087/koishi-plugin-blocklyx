@@ -1,6 +1,6 @@
 import {gzip, ungzip} from "pako";
 import {stringToArrayBuffer} from "../utils";
-import type {BlocklyDocument} from "koishi-plugin-blockly";
+import type {BlocklyDocument} from "koishi-plugin-blocklyx";
 import {BLOCKLY_API_VERSION, BLOCKLY_VERSION} from "../version";
 
 export function encodeBlocklyExport(name:string,uuid:string,body){

@@ -1,12 +1,12 @@
 {
-  "name": "koishi-plugin-blockly",
+  "name": "koishi-plugin-blocklyx",
   "description": "Use blockly to develop a simple koishi plugin",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/koishijs/koishi-plugin-blockly.git"
+    "url": "https://github.com/mcbug0087/koishi-plugin-blocklyx.git"
   },
   "homepage": "https://blockly.koishi.chat",
   "files": [

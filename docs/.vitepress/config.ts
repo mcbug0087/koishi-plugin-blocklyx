@@ -2,7 +2,7 @@ import { defineConfig } from '@koishijs/vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'koishi-plugin-blockly',
+  title: 'koishi-plugin-blocklyx',
   description: 'Blockly 可视化编程插件',
 
   head: [

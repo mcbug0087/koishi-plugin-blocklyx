@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts" setup>
-import { BlocklyMenuItem } from 'koishi-plugin-blockly'
+import { BlocklyMenuItem } from 'koishi-plugin-blocklyx'
 defineEmits(['update:modelValue'])
 defineProps<{
   label: BlocklyMenuItem

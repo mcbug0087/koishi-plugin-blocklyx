@@ -1,11 +1,11 @@
-# koishi-plugin-blockly
+# koishi-plugin-blocklyx
 
-[![npm](https://img.shields.io/npm/v/koishi-plugin-blockly)](https://www.npmjs.com/package/koishi-plugin-blockly)
+[![npm](https://img.shields.io/npm/v/koishi-plugin-blocklyx)](https://www.npmjs.com/package/koishi-plugin-blocklyx)
 ![Download](https://img.shields.io/npm/dm/koishi-plugin-openchat?style=round)
-[![Install Size](https://packagephobia.com/badge?p=koishi-plugin-blockly)](https://packagephobia.com/result?p=koishi-plugin-blockly)
-[![Package Quality](https://packagequality.com/shield/koishi-plugin-blockly.svg)](https://packagequality.com/#?package=koishi-plugin-blockly)
-[![Koishi](https://badge.koishi.chat/rating/koishi-plugin-blockly?style=round)](https://koishi.chat)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fkoishijs%2Fkoishi-plugin-blockly.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fkoishijs%2Fkoishi-plugin-blockly?ref=badge_shield)
+[![Install Size](https://packagephobia.com/badge?p=koishi-plugin-blocklyx)](https://packagephobia.com/result?p=koishi-plugin-blocklyx)
+[![Package Quality](https://packagequality.com/shield/koishi-plugin-blocklyx.svg)](https://packagequality.com/#?package=koishi-plugin-blocklyx)
+[![Koishi](https://badge.koishi.chat/rating/koishi-plugin-blocklyx?style=round)](https://koishi.chat)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmcbug0087%2Fkoishi-plugin-blocklyx.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmcbug0087%2Fkoishi-plugin-blocklyx?ref=badge_shield)
 
 使用 Blockly 在你的 Koishi 里进行可视化编程!
 
@@ -25,4 +25,4 @@ The page of the plugin is in the "Blockly" page in the left bar of the console.
 
 
 ## License
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fkoishijs%2Fkoishi-plugin-blockly.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fkoishijs%2Fkoishi-plugin-blockly?ref=badge_large)
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmcbug0087%2Fkoishi-plugin-blocklyx.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmcbug0087%2Fkoishi-plugin-blocklyx?ref=badge_large)

@@ -1,6 +1,6 @@
 import {store} from '@koishijs/client'
 import * as Blockly from "blockly";
-import type {BlocklyVendor} from "koishi-plugin-blockly";
+import type {BlocklyVendor} from "koishi-plugin-blocklyx";
 export function vendorCallback(){
   if(!store['blockly_vendors'])
     return []
