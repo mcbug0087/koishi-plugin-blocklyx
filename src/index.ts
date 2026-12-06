@@ -6,7 +6,7 @@ import {initializeConsoleApiBacked} from "./console";
 import {registerStaticFileRoute} from "./static";
 import {BlocklyVendorDataService} from "./vendor";
 
-export const name = 'blockly'
+export const name = 'blocklyx'
 
 export interface Config {}
 
@@ -17,16 +17,16 @@ export const using = ['database','console','server']
 export async function apply(ctx: Context) {
   ctx.plugin(BlocklyService)
   ctx.plugin(BlocklyProvider)
-  ctx.using(['blockly'],()=>ctx.plugin(BlocklyVendorDataService))
+  ctx.using(['blocklyx'],()=>ctx.plugin(BlocklyVendorDataService))
 
   await initializeDatabase(ctx);
 
-  ctx.using(['console','blockly'], (ctx) => {
+  ctx.using(['console','blocklyx'], (ctx) => {
     ctx.console.addEntry({
       dev: resolve(__dirname, '../client/index.ts'),
       prod: resolve(__dirname, '../dist'),
     })
-    ctx.blockly.reload(true)
+    ctx.blocklyx.reload(true)
   })
 
   initializeConsoleApiBacked(ctx)

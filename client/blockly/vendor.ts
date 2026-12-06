@@ -2,9 +2,9 @@ import {store} from '@koishijs/client'
 import * as Blockly from "blockly";
 import type {BlocklyVendor} from "koishi-plugin-blocklyx";
 export function vendorCallback(){
-  if(!store['blockly_vendors'])
+  if(!store['blocklyx_vendors'])
     return []
-  const vendors : BlocklyVendor[] = Object.values(store['blockly_vendors'])
+  const vendors : BlocklyVendor[] = Object.values(store['blocklyx_vendors'])
 
   vendors.forEach(t=>{
     Blockly.defineBlocksWithJsonArray(t.blocks.map(t=>t.definition))

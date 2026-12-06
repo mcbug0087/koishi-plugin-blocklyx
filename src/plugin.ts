@@ -8,7 +8,7 @@ export class PluginManager{
   private logger: Logger;
   constructor(protected ctx:Context) {
     this.restart()
-    this.logger = this.ctx.logger("blockly")
+    this.logger = this.ctx.logger("blocklyx")
   }
   restart(){
     this.runningPlugins.forEach(t=>t.dispose())
@@ -32,7 +32,7 @@ export class PluginManager{
         pluginFunction.call(context)
         plugin = context.module.exports
       }catch (e){
-        this.ctx.logger("blockly").warn(e);
+        this.ctx.logger("blocklyx").warn(e);
       }
       if(plugin && plugin['apply'])
         this.runningPlugins.push(this.ctx.plugin(plugin))

@@ -36,7 +36,7 @@
     if (current.value == undefined) {
       return
     }
-    const block = store.blockly.find(t=>t.id==current.value)
+    const block = store.blocklyx.find(t=>t.id==current.value)
     const result = await build(current.value, block.name,block.uuid, props.workspace,props.logger.logger)
     if (result) {
       panel.code = result
@@ -62,7 +62,7 @@
     if(current.value==undefined){
       return
     }
-    const block = store.blockly.find(t=>t.id==current.value)
+    const block = store.blocklyx.find(t=>t.id==current.value)
     const result = await _export(current.value, block.name,block.uuid,props.workspace)
     if(result){
       dialog.value.export = result
@@ -104,7 +104,7 @@
   </div>
   <div class="list" style="height: 60%">
     <el-scrollbar>
-      <blockly-tab-group :data="Object.fromEntries(store.blockly.map(t=>[t.id,t]))" v-model="current">
+      <blockly-tab-group :data="Object.fromEntries(store.blocklyx.map(t=>[t.id,t]))" v-model="current">
       </blockly-tab-group>
     </el-scrollbar>
   </div>

@@ -13,7 +13,7 @@ const props : {workspace?:WorkspaceSvg,current?:any} = defineProps(['current','w
 
 const commandBlocks = ref([])
 
-const blockUUID = computed(()=>store.blockly.find(t=>t.id.toString() === props.current?.toString()))
+const blockUUID = computed(()=>store.blocklyx.find(t=>t.id.toString() === props.current?.toString()))
 const meta = ref({
   author:undefined,
   description:"",

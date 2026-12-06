@@ -4,7 +4,7 @@ import {Dict} from "koishi";
 declare module '@koishijs/plugin-console' {
   namespace Console{
     interface Services {
-      'blockly_vendors': BlocklyVendorDataService
+      'blocklyx_vendors': BlocklyVendorDataService
     }
   }
 }
@@ -22,10 +22,10 @@ export interface BlocklyVendor{
 export class BlocklyVendorDataService extends DataService<Dict<BlocklyVendor>>{
 
   constructor(ctx) {
-    super(ctx,'blockly_vendors');
+    super(ctx,'blocklyx_vendors');
   }
 
   async get() {
-    return this.ctx.blockly.vendors
+    return this.ctx.blocklyx.vendors
   }
 }

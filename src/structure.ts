@@ -10,7 +10,7 @@ export interface BlocklyDocument{
 
 declare module "koishi"{
   interface Tables{
-    blockly:BlocklyDocument
+    blocklyx:BlocklyDocument
   }
 }
 

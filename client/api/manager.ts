@@ -6,11 +6,11 @@ import * as semver from 'semver'
 import {ElMessageBox} from "element-plus";
 import {BLOCKLY_API_VERSION, BLOCKLY_VERSION} from "../version";
 
-export const createBlockly = async () => (await send('create-blockly-block')).toString()
+export const createBlockly = async () => (await send('create-blocklyx-block')).toString()
 
 export const saveBlockly = async (current,workspace) => {
   if(current==undefined)return;
-  await send('save-blockly-block',current,{body:workspace.save()})
+  await send('save-blocklyx-block',current,{body:workspace.save()})
 }
 
 export async function buildBlockly(id:number|undefined,name:string,plugin_id:string,workspace,logger){
@@ -25,31 +25,31 @@ export async function buildBlockly(id:number|undefined,name:string,plugin_id:str
     return
   }
   logger.info("正在上传......")
-  await send('save-blockly-block',id,{code})
+  await send('save-blocklyx-block',id,{code})
   logger.success("上传成功")
   return code
 }
 
 export async function enableBlockly(id:number|undefined){
   if(id==undefined)return;
-  await send('set-blockly-block-state',id,true)
+  await send('set-blocklyx-block-state',id,true)
 }
 
 export async function disableBlockly(id:number|undefined){
   if(id==undefined)return;
-  await send('set-blockly-block-state',id,false)
+  await send('set-blocklyx-block-state',id,false)
 }
 
 export async function renameBlockly(id:number|undefined,name:string){
   if(id==undefined){
     return
   }
-  await send('rename-blockly-block',id,name)
+  await send('rename-blocklyx-block',id,name)
 }
 
 export async function deletePlugin(id:number|undefined){
   if(id==undefined)return
-  await send('delete-blockly-block',id)
+  await send('delete-blocklyx-block',id)
 }
 
 export async function exportPlugin(id:number|undefined,name:string,uuid:string,workspace){
@@ -87,7 +87,7 @@ export async function importPlugin(content,asNewPlugin) {
       return
   }
   if(!asNewPlugin && documentData?.uuid){
-    if(store.blockly.filter(t=>t.uuid==documentData.uuid).length>0){
+    if(store.blocklyx.filter(t=>t.uuid==documentData.uuid).length>0){
       if(await ElMessageBox.confirm('检测到该插件已存在，是否覆盖？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -96,8 +96,8 @@ export async function importPlugin(content,asNewPlugin) {
         return
     }
   }
-  const id = await send('create-blockly-block',asNewPlugin?undefined:documentData.uuid)
-  await send('save-blockly-block', id, {
+  const id = await send('create-blocklyx-block',asNewPlugin?undefined:documentData.uuid)
+  await send('save-blocklyx-block', id, {
     body: documentData.body,
     name: documentData.name
   })

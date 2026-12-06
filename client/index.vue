@@ -3,10 +3,10 @@
   <ExportDialog v-model="dialogOpenStates.export"></ExportDialog>
   <k-layout class="page-blockly">
     <template #header>
-        Blockly - {{store.blockly.filter((v)=>v.id?.toString()===currentId?.toString())?.[0]?.name ?? '主页'}} {{saving?'保存中...':''}}
+        Blockly - {{store.blocklyx.filter((v)=>v.id?.toString()===currentId?.toString())?.[0]?.name ?? '主页'}} {{saving?'保存中...':''}}
     </template>
     <template #left>
-      <SideBar :blocks="store.blockly" v-model:current="currentId" :workspace="editor" :panel="blocklyToolboxInformation" :dialog="dialogOpenStates" :logger="build_console"/>
+      <SideBar :blocks="store.blocklyx" v-model:current="currentId" :workspace="editor" :panel="blocklyToolboxInformation" :dialog="dialogOpenStates" :logger="build_console"/>
     </template>
     <div style="display:flex;flex-flow:column nowrap;height: 100%;width: 100%">
     <div style="height: 100%; display: flex;flex-flow: column">
@@ -115,7 +115,7 @@ onMounted(()=>{
     watch(currentId,async (r,s)=>{
       if(!r)return;
       loading.value=true;
-      const data = await send("load-blockly-block",parseInt(r.toString()));
+      const data = await send("load-blocklyx-block",parseInt(r.toString()));
       loading.value=false;
       await nextTick(()=>{
         oldCurrentId = currentId;

@@ -62,7 +62,7 @@ onMounted(() => {
   nextTick(()=>{
     workspace = Blockly.inject(blockly_workspace.value, {
       toolbox:Toolbox,
-      media : '/static/blockly/',
+      media : '/static/blocklyx/',
       grid : {
         spacing : 20,
         length : 1,

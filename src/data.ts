@@ -6,22 +6,22 @@ import {v4 as uuidV4} from 'uuid'
 declare module '@koishijs/plugin-console' {
   namespace Console{
     interface Services {
-      blockly: BlocklyProvider
+      blocklyx: BlocklyProvider
     }
   }
 }
 
 export class BlocklyProvider extends DataService<BlocklyMenuItem[]> {
   constructor(ctx: Context) {
-    super(ctx, 'blockly')
+    super(ctx, 'blocklyx')
   }
   async get() {
-    return (await this.ctx.database.get('blockly',{id:{$not:-1}},["id","name","enabled","edited","uuid"]))
+    return (await this.ctx.database.get('blocklyx',{id:{$not:-1}},["id","name","enabled","edited","uuid"]))
   }
 }
 
 export async function initializeDatabase(ctx) {
-  ctx.database.extend('blockly', {
+  ctx.database.extend('blocklyx', {
     id: 'integer',
     name: 'string',
     body: 'text',
@@ -32,13 +32,13 @@ export async function initializeDatabase(ctx) {
   }, {
     autoInc: true
   })
-  const blocks = await ctx.database.get('blockly', {id: {$not:-1}})
-  const logger = ctx.logger('blockly')
+  const blocks = await ctx.database.get('blocklyx', {id: {$not:-1}})
+  const logger = ctx.logger('blocklyx')
   for(const block of blocks){
     if(!block.uuid){
       const uuid = uuidV4()
       logger.info(`block ${block.id} has no uuid ->  ${uuid}`)
-      await ctx.database.set('blockly',block.id,{uuid})
+      await ctx.database.set('blocklyx',block.id,{uuid})
     }
   }
 }

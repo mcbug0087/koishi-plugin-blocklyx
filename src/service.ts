@@ -4,7 +4,7 @@ import {BlocklyVendor} from "./vendor";
 
 declare module "koishi"{
   interface Context{
-    blockly:BlocklyService
+    blocklyx:BlocklyService
   }
 }
 
@@ -15,26 +15,26 @@ export class BlocklyService extends Service{
   vendors : Dict<BlocklyVendor> = {}
 
   constructor(ctx) {
-    super(ctx,'blockly');
+    super(ctx,'blocklyx');
     this.manager = new PluginManager(ctx)
   }
 
   async reload(restart?:boolean){
     if(restart){
-      this.manager.plugins = (await this.ctx.database.get('blockly',{enabled:true},["code","enabled"]))
+      this.manager.plugins = (await this.ctx.database.get('blocklyx',{enabled:true},["code","enabled"]))
         .filter(t=>t.enabled).map(t=>t.code)
       this.manager.restart()
     }
-    if(this.ctx['console.blockly']){
-      await this.ctx['console.blockly'].refresh()
+    if(this.ctx['console.blocklyx']){
+      await this.ctx['console.blocklyx'].refresh()
     }
   }
 
   async registerVendor(vendor:BlocklyVendor){
     this.vendors[vendor.id] = vendor
 
-    if(this.ctx['console.blockly_console']){
-      await this.ctx['console.blockly_console'].patch(Object.fromEntries([[vendor.id,vendor]]))
+    if(this.ctx['console.blocklyx_console']){
+      await this.ctx['console.blocklyx_console'].patch(Object.fromEntries([[vendor.id,vendor]]))
     }
   }
 }
